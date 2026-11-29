@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+:root {
+  --main: #0F1410;
+  --accent: #C7A34D;
+  --text: #FFFFFF;
+}
+
+@theme inline {
+  --color-main: var(--main);
+  --color-accent: var(--accent);
+  --color-text: var(--text);
+  --font-heading: var(--font-poppins), sans-serif;
+  --font-body: var(--font-urbanist), sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--main);
+  color: var(--text);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--main);
+  color: var(--text);
+  font-family: var(--font-urbanist), sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (min-width: 768px) {
+  body {
+    font-size: 16px;
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+button,
+nav,
+.font-heading {
+  font-family: var(--font-poppins), sans-serif;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 4.8vw, 4.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  font-size: clamp(1.125rem, 1.5vw, 1.5rem);
+  line-height: 1.35;
+}
+
+/* Consistent container */
+.nexis-container {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+@media (min-width: 768px) {
+  .nexis-container {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+/* Accessible focus ring in brand gold */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Button shine sweep */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 0.65s ease;
+  pointer-events: none;
+}
+
+.btn-shine:hover::after {
+  left: 140%;
+}
+
+/* Marquee animation */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* WhatsApp subtle pulse ring */
+@keyframes whatsappPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.whatsapp-pulse-ring {
+  animation: whatsappPulse 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+  .whatsapp-pulse-ring {
+    animation: none;
+    display: none;
+  }
+  .btn-shine::after {
+    display: none;
+  }
+}
