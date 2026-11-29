@@ -54,9 +54,9 @@ export default function Header() {
           WebkitBackdropFilter: "blur(14px)",
         }}
       >
-        <div className="nexis-container flex h-20 items-center justify-between gap-4">
+        <div className="nexis-container flex h-20 items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
           {/* LEFT: Desktop action buttons / Mobile Hamburger */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 lg:justify-self-start">
             {/* Mobile Hamburger (Left) */}
             <button
               type="button"
@@ -86,7 +86,7 @@ export default function Header() {
           </div>
 
           {/* CENTER: Navigation Menu (Desktop) */}
-          <nav aria-label="Main navigation" className="hidden items-center gap-8 lg:flex">
+          <nav aria-label="Main navigation" className="hidden items-center gap-8 lg:flex lg:justify-self-center">
             {siteConfig.navLinks.map((item) => {
               const isActive = pathname === item.href;
               return (
@@ -115,7 +115,7 @@ export default function Header() {
           <Link
             href="/"
             aria-label="Nexis Digital Home"
-            className="flex shrink-0 items-center"
+            className="flex shrink-0 items-center lg:justify-self-end"
             onClick={() => setMobileMenuOpen(false)}
           >
             <Image
