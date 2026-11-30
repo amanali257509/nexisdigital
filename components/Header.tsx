@@ -55,35 +55,22 @@ export default function Header() {
         }}
       >
         <div className="nexis-container flex h-20 items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
-          {/* LEFT: Desktop action buttons / Mobile Hamburger */}
-          <div className="flex items-center gap-3 lg:justify-self-start">
-            {/* Mobile Hamburger (Left) */}
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-              aria-expanded={mobileMenuOpen}
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#C7A34D]/30 bg-[#0F1410]/60 text-[#FFFFFF] transition-colors hover:border-[#C7A34D] hover:text-[#C7A34D] lg:hidden"
-            >
-              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
-
-            {/* Desktop Left Buttons */}
-            <div className="hidden items-center gap-3 lg:flex">
-              <Link
-                href="/portfolio"
-                className="btn-shine inline-flex items-center justify-center rounded-full border border-[#C7A34D]/70 px-5 py-2.5 font-heading text-sm font-semibold text-[#C7A34D] transition-all duration-300 hover:border-[#C7A34D] hover:bg-[#C7A34D]/10"
-              >
-                Portfolio
-              </Link>
-              <Link
-                href="/contact"
-                className="btn-shine inline-flex items-center justify-center rounded-full bg-[#C7A34D] px-5 py-2.5 font-heading text-sm font-semibold text-[#0F1410] transition-all duration-300 hover:bg-[#C7A34D]/90 hover:shadow-[0_0_24px_rgba(199,163,77,0.35)]"
-              >
-                Contact Us
-              </Link>
-            </div>
-          </div>
+          {/* LEFT: Logo (Desktop & Mobile) */}
+          <Link
+            href="/"
+            aria-label="Nexis Digital Home"
+            className="flex shrink-0 items-center lg:justify-self-start"
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            <Image
+              src="/logo.png"
+              alt="Nexis Digital Logo"
+              width={156}
+              height={44}
+              priority
+              className="h-9 w-auto object-contain sm:h-10"
+            />
+          </Link>
 
           {/* CENTER: Navigation Menu (Desktop) */}
           <nav aria-label="Main navigation" className="hidden items-center gap-8 lg:flex lg:justify-self-center">
@@ -111,22 +98,35 @@ export default function Header() {
             })}
           </nav>
 
-          {/* RIGHT: Logo (Desktop & Mobile) */}
-          <Link
-            href="/"
-            aria-label="Nexis Digital Home"
-            className="flex shrink-0 items-center lg:justify-self-end"
-            onClick={() => setMobileMenuOpen(false)}
-          >
-            <Image
-              src="/logo.png"
-              alt="Nexis Digital Logo"
-              width={156}
-              height={44}
-              priority
-              className="h-9 w-auto object-contain sm:h-10"
-            />
-          </Link>
+          {/* RIGHT: Desktop action buttons / Mobile Hamburger */}
+          <div className="flex items-center gap-3 lg:justify-self-end">
+            {/* Desktop Right Buttons */}
+            <div className="hidden items-center gap-3 lg:flex">
+              <Link
+                href="/portfolio"
+                className="btn-shine inline-flex items-center justify-center rounded-full border border-[#C7A34D]/70 px-5 py-2.5 font-heading text-sm font-semibold text-[#C7A34D] transition-all duration-300 hover:border-[#C7A34D] hover:bg-[#C7A34D]/10"
+              >
+                Portfolio
+              </Link>
+              <Link
+                href="/contact"
+                className="btn-shine inline-flex items-center justify-center rounded-full bg-[#C7A34D] px-5 py-2.5 font-heading text-sm font-semibold text-[#0F1410] transition-all duration-300 hover:bg-[#C7A34D]/90 hover:shadow-[0_0_24px_rgba(199,163,77,0.35)]"
+              >
+                Contact Us
+              </Link>
+            </div>
+
+            {/* Mobile Hamburger (Right) */}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={mobileMenuOpen}
+              className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#C7A34D]/30 bg-[#0F1410]/60 text-[#FFFFFF] transition-colors hover:border-[#C7A34D] hover:text-[#C7A34D] lg:hidden"
+            >
+              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -134,9 +134,9 @@ export default function Header() {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, x: "-100%" }}
+            initial={{ opacity: 0, x: "100%" }}
             animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: "-100%" }}
+            exit={{ opacity: 0, x: "100%" }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="fixed inset-0 top-20 z-40 flex h-[calc(100dvh-5rem)] flex-col justify-between border-t border-[#C7A34D]/15 bg-[#0F1410]/90 p-6 lg:hidden"
             style={{
