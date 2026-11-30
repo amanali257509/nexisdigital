@@ -1,90 +1,103 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import Section from "@/components/ui/Section";
+import Heading from "@/components/ui/Heading";
 
 const steps = [
   {
     number: "01",
-    title: "Discovery",
+    title: "Discover",
     description:
-      "We learn your goals, audience, and requirements on a quick WhatsApp or video call.",
+      "We audit your current presence, clarify your goals, and map what will actually move the needle.",
   },
   {
     number: "02",
-    title: "Design & Plan",
+    title: "Design",
     description:
-      "We map the structure, visual direction, and automation flows before writing code.",
+      "We structure the layout, visual system, and customer flow before any code or automation is written.",
   },
   {
     number: "03",
-    title: "Build & Automate",
+    title: "Build",
     description:
-      "Our developers, designers, and AI specialists build and test every detail.",
+      "Our developers, designers, and automation engineers build, connect, and test across devices.",
   },
   {
     number: "04",
-    title: "Launch & Support",
+    title: "Launch and Grow",
     description:
-      "We deploy your project live, hand over cleanly, and stay available for ongoing support.",
+      "We deploy cleanly, hand over full access, and stay on hand for creative, updates, and scaling.",
   },
 ];
 
 export default function HowWeWorkSection() {
-  return (
-    <section className="py-20">
-      <div className="nexis-container">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.55 }}
-          className="max-w-2xl"
-        >
-          <span className="font-heading text-xs font-semibold tracking-[0.2em] text-[#C7A34D] uppercase">
-            Our Process
-          </span>
-          <h2 className="mt-3 font-heading font-bold text-[#FFFFFF]">
-            How We Work
-          </h2>
-          <p className="mt-4 text-[#FFFFFF]/70">
-            A clear four-step workflow so you always know what is being built and
-            what comes next.
-          </p>
-        </motion.div>
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start 75%", "end 70%"],
+  });
 
-        <div className="relative mt-12">
-          {/* Desktop horizontal connector line */}
+  const lineScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
+
+  return (
+    <Section id="process">
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+        {/* Left Sticky Heading */}
+        <div className="lg:col-span-5">
+          <div className="lg:sticky lg:top-28">
+            <Heading
+              label="PROCESS"
+              title="Four clear steps from brief to launch."
+              description="No guesswork or endless meetings. You know what is happening at every stage."
+            />
+          </div>
+        </div>
+
+        {/* Right Animated Vertical Timeline */}
+        <div ref={containerRef} className="relative pl-10 lg:col-span-7">
+          {/* Background static line */}
+          <div
+            aria-hidden="true"
+            className="absolute top-3 bottom-3 left-3.5 w-[1px] bg-[#FFFFFF]/10"
+          />
+          {/* Animated gold drawing line */}
           <motion.div
             aria-hidden="true"
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="pointer-events-none absolute top-7 left-0 hidden h-[1px] w-full origin-left bg-gradient-to-r from-[#C7A34D]/60 via-[#C7A34D]/30 to-[#C7A34D]/10 lg:block"
+            style={{ scaleY: lineScaleY }}
+            className="absolute top-3 bottom-3 left-3.5 w-[2px] origin-top bg-[#C7A34D]"
           />
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="space-y-8">
             {steps.map((step, idx) => (
               <motion.div
                 key={step.number}
-                initial={{ opacity: 0, y: idx % 2 === 0 ? 22 : -22 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                initial={{ opacity: 0, x: 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
                 transition={{
-                  duration: 0.5,
-                  delay: idx * 0.1,
+                  duration: 0.55,
+                  delay: idx * 0.08,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                whileHover={{ y: -4 }}
-                className="relative rounded-2xl border border-[#C7A34D]/15 bg-[#0F1410]/70 p-6 backdrop-blur-md transition-all duration-300 hover:border-[#C7A34D]/50 hover:shadow-[0_12px_32px_rgba(199,163,77,0.1)]"
+                className="relative rounded-2xl border border-[#FFFFFF]/10 bg-[#0F1410]/75 p-6 transition-colors duration-300 hover:border-[#C7A34D]/45"
               >
-                <div className="relative z-10 inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#C7A34D]/40 bg-[#0F1410] font-heading text-base font-bold text-[#C7A34D] shadow-[0_0_20px_rgba(199,163,77,0.18)]">
-                  {step.number}
-                </div>
-                <h3 className="mt-5 font-heading font-semibold text-[#FFFFFF]">
+                {/* Timeline node */}
+                <span
+                  aria-hidden="true"
+                  className="absolute top-7 -left-[33px] flex h-4 w-4 items-center justify-center rounded-full border border-[#C7A34D] bg-[#0F1410]"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#C7A34D]" />
+                </span>
+
+                <span className="font-heading text-xs font-semibold tracking-[0.2em] text-[#C7A34D]">
+                  STEP {step.number}
+                </span>
+                <h3 className="mt-2 font-heading font-semibold text-[#FFFFFF]">
                   {step.title}
                 </h3>
-                <p className="mt-2.5 text-sm text-[#FFFFFF]/70">
+                <p className="mt-2 text-sm text-[#FFFFFF]/70 sm:text-base">
                   {step.description}
                 </p>
               </motion.div>
@@ -92,6 +105,6 @@ export default function HowWeWorkSection() {
           </div>
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

@@ -19,6 +19,8 @@ html {
   background-color: var(--main);
   color: var(--text);
   overflow-x: clip;
+  scrollbar-color: #C7A34D #0F1410;
+  scrollbar-width: thin;
 }
 
 body {
@@ -38,31 +40,70 @@ body {
   }
 }
 
+/* Custom Gold Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0F1410;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(199, 163, 77, 0.45);
+  border-radius: 9999px;
+  border: 2px solid #0F1410;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C7A34D;
+}
+
+/* Custom Text Selection */
+::selection {
+  background-color: rgba(199, 163, 77, 0.32);
+  color: #FFFFFF;
+}
+
+/* Typography: Poppins for all headings, Urbanist for paragraphs & UI */
 h1,
 h2,
 h3,
 h4,
-button,
-nav,
+h5,
+h6,
 .font-heading {
   font-family: var(--font-poppins), sans-serif;
 }
 
+p,
+span,
+a,
+button,
+input,
+textarea,
+select,
+li,
+label {
+  font-family: var(--font-urbanist), sans-serif;
+}
+
 h1 {
-  font-size: clamp(2.5rem, 4.8vw, 4.25rem);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
 }
 
 h2 {
-  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  font-size: clamp(1.85rem, 3.4vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
 h3 {
-  font-size: clamp(1.125rem, 1.5vw, 1.5rem);
-  line-height: 1.35;
+  font-size: clamp(1.15rem, 1.6vw, 1.5rem);
+  line-height: 1.3;
 }
 
 /* Consistent container */
@@ -87,32 +128,25 @@ h3 {
   outline-offset: 3px;
 }
 
-/* Button shine sweep */
-.btn-shine {
+/* Sliding fill button effect */
+.btn-fill {
   position: relative;
   overflow: hidden;
+  z-index: 1;
 }
 
-.btn-shine::after {
+.btn-fill::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: -120%;
-  width: 60%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.28),
-    transparent
-  );
-  transform: skewX(-20deg);
-  transition: left 0.65s ease;
-  pointer-events: none;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.14);
+  transform: translateX(-101%);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
 }
 
-.btn-shine:hover::after {
-  left: 140%;
+.btn-fill:hover::before {
+  transform: translateX(0);
 }
 
 /* Marquee animation */
@@ -166,7 +200,7 @@ h3 {
     animation: none;
     display: none;
   }
-  .btn-shine::after {
+  .btn-fill::before {
     display: none;
   }
 }

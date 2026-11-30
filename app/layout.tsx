@@ -7,6 +7,7 @@ import CursorSmoke from "@/components/CursorSmoke";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import PageTransition from "@/components/PageTransition";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -24,7 +25,10 @@ const urbanist = Urbanist({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: "Nexis Digital | Websites, Shopify & AI Automation Agency",
+  title: {
+    default: "Nexis Digital | Websites, Shopify & AI Automation Agency",
+    template: "%s | Nexis Digital",
+  },
   description: siteConfig.description,
   openGraph: {
     title: "Nexis Digital | Websites, Shopify & AI Automation Agency",
@@ -59,12 +63,14 @@ export default function RootLayout({
       lang="en"
       className={`${poppins.variable} ${urbanist.variable}`}
     >
-      <body className="min-h-screen bg-[#0F1410] text-[#FFFFFF] antialiased selection:bg-[#C7A34D]/30 selection:text-[#FFFFFF]">
+      <body className="min-h-screen bg-[#0F1410] text-[#FFFFFF] antialiased">
         <MotionProvider>
           <CursorSmoke />
           <div className="relative z-10 flex min-h-screen flex-col">
             <Header />
-            <main className="flex-1">{children}</main>
+            <main className="flex-1">
+              <PageTransition>{children}</PageTransition>
+            </main>
             <Footer />
           </div>
           <FloatingWhatsApp />
