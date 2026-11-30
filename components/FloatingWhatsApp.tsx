@@ -4,7 +4,7 @@ import { siteConfig } from "@/lib/site";
 
 export default function FloatingWhatsApp() {
   return (
-    <div className="group fixed bottom-5 left-5 z-40 flex items-center gap-3">
+    <div className="group fixed right-5 bottom-5 z-40 flex flex-row-reverse items-center gap-3">
       <a
         href={siteConfig.contact.whatsapp}
         target="_blank"
@@ -30,7 +30,7 @@ export default function FloatingWhatsApp() {
       {/* Hover Tooltip */}
       <span
         role="tooltip"
-        className="pointer-events-none hidden translate-x-[-6px] rounded-full border border-[#C7A34D]/35 bg-[#0F1410]/95 px-3.5 py-1.5 text-xs font-medium whitespace-nowrap text-[#FFFFFF] opacity-0 shadow-lg backdrop-blur-md transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100 sm:inline-block"
+        className="pointer-events-none hidden translate-x-[6px] rounded-full border border-[#C7A34D]/35 bg-[#0F1410]/95 px-3.5 py-1.5 text-xs font-medium whitespace-nowrap text-[#FFFFFF] opacity-0 shadow-lg backdrop-blur-md transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100 sm:inline-block"
       >
         Chat on WhatsApp
       </span>
