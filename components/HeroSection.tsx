@@ -95,9 +95,9 @@ export default function HeroSection() {
           </motion.div>
         </div>
 
-        {/* Right: Floating Browser & Phone CSS/SVG Mockups */}
-        <div className="relative flex min-h-[340px] items-center justify-center sm:min-h-[400px] lg:col-span-5 lg:min-h-[430px]">
-          {/* Browser Frame Mockup */}
+        {/* Right: Floating Browser & Phone Mockups with Reels */}
+        <div className="relative flex min-h-[360px] items-center justify-center sm:min-h-[420px] lg:col-span-5 lg:min-h-[450px]">
+          {/* Browser Frame Mockup (Hello Reel) */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: [0, -10, 0] }}
@@ -105,7 +105,7 @@ export default function HeroSection() {
               opacity: { duration: 0.7, delay: 0.25 },
               y: { duration: 7, repeat: Infinity, ease: "easeInOut" },
             }}
-            className="relative z-10 w-full max-w-[360px] overflow-hidden rounded-2xl border border-[#FFFFFF]/15 bg-[#0F1410]/90 shadow-[0_24px_60px_rgba(0,0,0,0.6)] backdrop-blur-md"
+            className="relative z-10 w-full max-w-[400px] overflow-hidden rounded-2xl border border-[#FFFFFF]/15 bg-[#0F1410]/90 shadow-[0_24px_60px_rgba(0,0,0,0.6)] backdrop-blur-md"
           >
             {/* Browser Chrome */}
             <div className="flex items-center justify-between border-b border-[#FFFFFF]/10 px-4 py-3">
@@ -120,30 +120,22 @@ export default function HeroSection() {
               <span className="w-6" />
             </div>
 
-            {/* Browser Screen Content */}
-            <div className="space-y-4 p-5">
-              <div className="flex items-center justify-between">
-                <div className="h-2.5 w-20 rounded-full bg-[#C7A34D]/60" />
-                <div className="h-6 w-16 rounded-full border border-[#C7A34D]/40 bg-[#C7A34D]/10" />
-              </div>
-              <div className="space-y-2 pt-2">
-                <div className="h-5 w-4/5 rounded bg-[#FFFFFF]/15" />
-                <div className="h-5 w-3/5 rounded bg-[#FFFFFF]/10" />
-              </div>
-              <div className="grid grid-cols-2 gap-3 pt-2">
-                <div className="h-20 rounded-xl border border-[#C7A34D]/25 bg-[#C7A34D]/10 p-3">
-                  <div className="h-2 w-10 rounded-full bg-[#C7A34D]/60" />
-                  <div className="mt-3 h-3 w-16 rounded bg-[#FFFFFF]/20" />
-                </div>
-                <div className="h-20 rounded-xl border border-[#FFFFFF]/10 bg-[#FFFFFF]/5 p-3">
-                  <div className="h-2 w-10 rounded-full bg-[#FFFFFF]/30" />
-                  <div className="mt-3 h-3 w-16 rounded bg-[#FFFFFF]/15" />
-                </div>
-              </div>
+            {/* Browser Video Screen */}
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0F1410]">
+              <video
+                src="/videos/hello-reel.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                aria-label="Nexis Digital Hello showcase reel"
+                className="h-full w-full object-cover"
+              />
             </div>
           </motion.div>
 
-          {/* Phone Frame Mockup */}
+          {/* Phone Frame Mockup (Nexis Reel 2 Pendulum) */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: [0, 12, 0] }}
@@ -151,18 +143,21 @@ export default function HeroSection() {
               opacity: { duration: 0.7, delay: 0.4 },
               y: { duration: 6, repeat: Infinity, ease: "easeInOut" },
             }}
-            className="absolute right-0 -bottom-2 z-20 w-[148px] overflow-hidden rounded-[26px] border border-[#C7A34D]/40 bg-[#0F1410]/95 p-3 shadow-[0_20px_50px_rgba(0,0,0,0.75)] backdrop-blur-md sm:right-2"
+            className="absolute right-0 -bottom-2 z-20 w-[144px] overflow-hidden rounded-[26px] border border-[#C7A34D]/45 bg-[#0F1410]/95 p-2 shadow-[0_20px_50px_rgba(0,0,0,0.75)] backdrop-blur-md sm:right-2 sm:w-[158px]"
           >
             {/* Speaker notch */}
-            <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-[#FFFFFF]/20" />
-            <div className="space-y-2.5">
-              <div className="h-2 w-12 rounded-full bg-[#C7A34D]/70" />
-              <div className="h-16 rounded-xl border border-[#C7A34D]/25 bg-[#C7A34D]/10 p-2.5">
-                <div className="h-2 w-10 rounded bg-[#FFFFFF]/30" />
-                <div className="mt-2 h-2 w-14 rounded bg-[#C7A34D]/60" />
-              </div>
-              <div className="h-10 rounded-xl border border-[#FFFFFF]/10 bg-[#FFFFFF]/5" />
-              <div className="h-7 rounded-full bg-[#C7A34D]" />
+            <div className="mx-auto my-1.5 h-1.5 w-10 rounded-full bg-[#FFFFFF]/20" />
+            <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[18px] border border-[#FFFFFF]/10 bg-[#0F1410]">
+              <video
+                src="/videos/pendulum-reel.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                aria-label="Nexis Digital Pendulum mobile reel"
+                className="h-full w-full object-cover"
+              />
             </div>
           </motion.div>
         </div>
