@@ -97,6 +97,11 @@ export default function HeroSection() {
 
         {/* Right: Floating Browser & Phone Mockups with Reels */}
         <div className="relative flex min-h-[360px] items-center justify-center sm:min-h-[420px] lg:col-span-5 lg:min-h-[450px]">
+          {/* Soft gold glass glow behind mockups */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-4 rounded-full bg-[#C7A34D]/15 blur-3xl"
+          />
           {/* Browser Frame Mockup (Hello Reel) */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -105,7 +110,7 @@ export default function HeroSection() {
               opacity: { duration: 0.7, delay: 0.25 },
               y: { duration: 7, repeat: Infinity, ease: "easeInOut" },
             }}
-            className="relative z-10 w-full max-w-[400px] overflow-hidden rounded-2xl border border-[#FFFFFF]/15 bg-[#0F1410]/90 shadow-[0_24px_60px_rgba(0,0,0,0.6)] backdrop-blur-md"
+            className="nexis-glass-dark relative z-10 w-full max-w-[400px] overflow-hidden rounded-3xl"
           >
             {/* Browser Chrome */}
             <div className="flex items-center justify-between border-b border-[#FFFFFF]/10 px-4 py-3">

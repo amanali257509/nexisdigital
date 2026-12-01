@@ -209,16 +209,23 @@ export default function CursorSmoke() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
     >
-      {/* Subtle static gold radial glows for depth and fallback */}
+      {/* Ambient gold aurora glows for glassmorphism depth */}
       <div
-        className="absolute -top-40 right-[-10%] h-[520px] w-[520px] rounded-full opacity-25 blur-3xl"
+        className="absolute -top-44 right-[-8%] h-[620px] w-[620px] rounded-full opacity-35 blur-3xl"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(199,163,77,0.22) 0%, rgba(199,163,77,0) 70%)",
+        }}
+      />
+      <div
+        className="absolute top-[42%] left-[-12%] h-[540px] w-[540px] rounded-full opacity-25 blur-3xl"
         style={{
           background:
             "radial-gradient(circle, rgba(199,163,77,0.18) 0%, rgba(199,163,77,0) 70%)",
         }}
       />
       <div
-        className="absolute bottom-[-15%] left-[-10%] h-[480px] w-[480px] rounded-full opacity-20 blur-3xl"
+        className="absolute bottom-[-15%] right-[12%] h-[500px] w-[500px] rounded-full opacity-25 blur-3xl"
         style={{
           background:
             "radial-gradient(circle, rgba(199,163,77,0.16) 0%, rgba(199,163,77,0) 70%)",

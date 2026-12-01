@@ -81,7 +81,7 @@ export default function HowWeWorkSection() {
                   delay: idx * 0.08,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="relative rounded-2xl border border-[#FFFFFF]/10 bg-[#0F1410]/75 p-6 transition-colors duration-300 hover:border-[#C7A34D]/45"
+                className="nexis-glass nexis-glass-hover relative rounded-3xl p-6"
               >
                 {/* Timeline node */}
                 <span

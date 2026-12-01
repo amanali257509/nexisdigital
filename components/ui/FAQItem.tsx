@@ -26,10 +26,10 @@ export default function FAQItem({
 
   return (
     <div
-      className={`overflow-hidden rounded-xl border transition-colors duration-300 ${
+      className={`nexis-glass overflow-hidden rounded-2xl transition-colors duration-300 ${
         isOpen
-          ? "border-[#C7A34D]/50 bg-[#0F1410]/85"
-          : "border-[#FFFFFF]/10 bg-[#0F1410]/60 hover:border-[#C7A34D]/30"
+          ? "!border-[#C7A34D]/50 !bg-[#0F1410]/85"
+          : "hover:!border-[#C7A34D]/35"
       }`}
     >
       <h3>

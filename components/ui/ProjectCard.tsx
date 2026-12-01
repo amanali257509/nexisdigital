@@ -49,7 +49,7 @@ export default function ProjectCard({
           onSelect(project);
         }
       }}
-      className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-[#FFFFFF]/10 bg-[#0F1410]/80 transition-all duration-300 hover:border-[#C7A34D]/60 hover:shadow-[0_16px_42px_rgba(199,163,77,0.12)] ${
+      className={`nexis-glass nexis-glass-hover group flex h-full flex-col overflow-hidden rounded-3xl ${
         onSelect ? "cursor-pointer" : ""
       }`}
     >

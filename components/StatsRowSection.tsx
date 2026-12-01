@@ -7,7 +7,7 @@ export default function StatsRowSection() {
   return (
     <Section ariaLabel="Agency metrics">
       {/* PLACEHOLDER: Update numbers in lib/data.ts */}
-      <div className="grid grid-cols-2 gap-6 rounded-2xl border border-[#FFFFFF]/10 bg-[#0F1410]/75 p-8 md:grid-cols-4 md:p-10">
+      <div className="nexis-glass grid grid-cols-2 gap-6 rounded-3xl p-8 md:grid-cols-4 md:p-10">
         {placeholderStats.map((stat, idx) => (
           <Reveal
             key={stat.label}

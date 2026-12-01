@@ -8,7 +8,7 @@ export default function FinalCtaSection() {
   return (
     <Section>
       <Reveal y={24}>
-        <div className="relative overflow-hidden rounded-3xl border border-[#C7A34D]/30 bg-gradient-to-br from-[#C7A34D]/15 via-[#0F1410]/90 to-[#0F1410] p-8 text-center sm:p-16">
+        <div className="nexis-glass relative overflow-hidden rounded-3xl border-[#C7A34D]/30 bg-gradient-to-br from-[#C7A34D]/15 via-[#0F1410]/80 to-[#0F1410]/90 p-8 text-center sm:p-16">
           <div className="relative z-10 mx-auto max-w-2xl">
             <span className="font-heading text-xs font-semibold tracking-[0.22em] text-[#C7A34D] uppercase">
               FREE AUDIT

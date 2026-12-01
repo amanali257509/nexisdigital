@@ -65,10 +65,10 @@ export default function WhyNexisSection() {
                 ease: [0.22, 1, 0.36, 1],
               }}
               whileHover={{ y: -4 }}
-              className={`${tile.span} group flex flex-col justify-between rounded-2xl border p-8 transition-all duration-300 hover:border-[#C7A34D]/60 hover:shadow-[0_14px_36px_rgba(199,163,77,0.1)] ${
+              className={`${tile.span} nexis-glass nexis-glass-hover group flex flex-col justify-between rounded-3xl p-8 ${
                 tile.accentBg
-                  ? "border-[#C7A34D]/25 bg-gradient-to-br from-[#C7A34D]/10 via-[#0F1410]/85 to-[#0F1410]"
-                  : "border-[#FFFFFF]/10 bg-[#0F1410]/75"
+                  ? "bg-gradient-to-br from-[#C7A34D]/[0.12] via-[#0F1410]/70 to-[#0F1410]/80"
+                  : ""
               }`}
             >
               <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#C7A34D]/35 bg-[#C7A34D]/10 text-[#C7A34D] transition-colors duration-300 group-hover:bg-[#C7A34D] group-hover:text-[#0F1410]">

@@ -53,7 +53,7 @@ export default function TestimonialsSection() {
         </div>
       </div>
 
-      <div className="mt-10 rounded-2xl border border-[#FFFFFF]/10 bg-[#0F1410]/80 p-8 sm:p-12">
+      <div className="nexis-glass mt-10 rounded-3xl p-8 sm:p-12">
         <Quote className="h-8 w-8 text-[#C7A34D]/60" strokeWidth={1.4} />
         <div className="mt-6 min-h-[120px]">
           <AnimatePresence mode="wait">
