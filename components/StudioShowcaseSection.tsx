@@ -1,10 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Section from "@/components/ui/Section";
 import Button from "@/components/ui/Button";
+import { portfolioProjects } from "@/lib/data";
 
 const tabs = [
   {
@@ -31,14 +33,30 @@ const tabs = [
   },
 ] as const;
 
+const showcaseSlides = portfolioProjects.filter((p) => p.modalImage || p.image);
+
 export default function StudioShowcaseSection() {
   const [activeId, setActiveId] = useState<"web" | "ai">("web");
+  const [slideIndex, setSlideIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
   const active = tabs.find((t) => t.id === activeId) ?? tabs[0];
+  const currentProject = showcaseSlides[slideIndex] ?? showcaseSlides[0];
+
+  useEffect(() => {
+    if (isPaused || showcaseSlides.length === 0) return;
+
+    const timer = window.setInterval(() => {
+      setSlideIndex((prev) => (prev + 1) % showcaseSlides.length);
+    }, 2800);
+
+    return () => window.clearInterval(timer);
+  }, [isPaused]);
 
   return (
     <Section ariaLabel="Interactive studio showcase">
       <div className="nexis-glass relative overflow-hidden rounded-[32px] border-[#C7A34D]/25 bg-gradient-to-br from-[#C7A34D]/15 via-[#0F1410]/90 to-[#0F1410] px-6 py-12 sm:px-12 sm:py-16">
-        {/* Top Centered Pill Switcher (matching reference tabbed showcase) */}
+        {/* Top Centered Pill Switcher */}
         <div className="flex justify-center">
           <div className="inline-flex rounded-full border border-[#FFFFFF]/15 bg-[#0F1410]/80 p-1.5 backdrop-blur-xl">
             {tabs.map((tab) => {
@@ -68,7 +86,7 @@ export default function StudioShowcaseSection() {
           </div>
         </div>
 
-        {/* 3-Column Showcase: Headline Left | Phone Reel Center | Copy + CTA Right */}
+        {/* 3-Column Showcase: Headline Left | Phone Project Loop Center | Copy + CTA Right */}
         <div className="mt-12 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
           {/* Left */}
           <div className="text-center lg:col-span-4 lg:text-left">
@@ -86,21 +104,44 @@ export default function StudioShowcaseSection() {
             </AnimatePresence>
           </div>
 
-          {/* Center: Phone Frame with Pendulum Reel + Floating Glass Callouts */}
-          <div className="relative flex items-center justify-center lg:col-span-4">
-            <div className="relative w-[220px] overflow-hidden rounded-[32px] border border-[#C7A34D]/45 bg-[#0F1410] p-2.5 shadow-[0_24px_60px_rgba(0,0,0,0.75)]">
+          {/* Center: Phone Frame with Auto-Looping Project Slides */}
+          <div
+            className="relative flex items-center justify-center lg:col-span-4"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+          >
+            <div className="relative w-[228px] overflow-hidden rounded-[34px] border border-[#C7A34D]/50 bg-[#0F1410] p-2.5 shadow-[0_24px_60px_rgba(0,0,0,0.75)]">
               <div className="mx-auto my-1.5 h-1.5 w-12 rounded-full bg-[#FFFFFF]/20" />
+
               <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[22px] border border-[#FFFFFF]/10 bg-[#0F1410]">
-                <video
-                  src="/videos/pendulum-reel.mp4"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  preload="metadata"
-                  aria-label="Nexis Digital mobile showcase reel"
-                  className="h-full w-full object-cover"
-                />
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={currentProject.id}
+                    initial={{ opacity: 0, y: 18 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -18 }}
+                    transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                    className="relative h-full w-full"
+                  >
+                    <Image
+                      src={currentProject.modalImage || currentProject.image!}
+                      alt={currentProject.title}
+                      fill
+                      unoptimized
+                      className="object-cover object-top"
+                    />
+                  </motion.div>
+                </AnimatePresence>
+
+                {/* Bottom glass caption overlay */}
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0F1410] via-[#0F1410]/85 to-transparent p-3 pt-8">
+                  <p className="truncate font-heading text-[10px] font-semibold tracking-wider text-[#C7A34D] uppercase">
+                    {currentProject.category}
+                  </p>
+                  <p className="truncate font-heading text-xs font-semibold text-[#FFFFFF]">
+                    {currentProject.title}
+                  </p>
+                </div>
               </div>
             </div>
 
