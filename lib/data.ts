@@ -16,41 +16,98 @@ export const portfolioProjects: ProjectData[] = [
     result:
       "Clearer enterprise positioning and a friction-free inquiry flow across desktop and mobile.",
     image: "/projects/xperti.png",
+    modalImage: "/projects/xperti-full.webp",
     imageFit: "contain",
   },
   {
-    id: "jah-realtors",
-    title: "JAHRealtors — Dream Home Portal",
-    category: "Websites",
-    categoryLabel: "Real Estate • Property Portal",
-    summary:
-      "Full-featured real estate website with city exploration, featured property listings, and video walkthroughs.",
-    problem:
-      "Home buyers and sellers needed an intuitive portal to browse neighborhoods, compare listings, and contact agents directly.",
-    solution:
-      "Built a clean property search experience featuring Buy/Rent/Sell filters, city cards, latest listings, and video property showcases.",
-    tools: ["WordPress", "Custom UI", "Figma", "SEO"],
-    result:
-      "Higher buyer engagement with organized property discovery and direct agent inquiries.",
-    image: "/projects/jah-realtors.webp",
-    imageFit: "cover",
-  },
-  {
-    id: "pure-choice-foods",
-    title: "Pure Choice Foods — Clarified Butter",
+    id: "creo-home-decor",
+    title: "CREO — Luxury Home Decor",
     category: "Shopify",
-    categoryLabel: "Food & D2C • Shopify Store",
+    categoryLabel: "Home & Serveware • Shopify Store",
     summary:
-      "Warm, story-driven Shopify storefront for artisan homemade clarified butter (ghee) with social proof and gallery.",
+      "Editorial luxury home decor, serveware, and gifting storefront with curated price collections and Instagram gallery.",
     problem:
-      "An artisan food brand needed an online store that communicates purity, craftsmanship, and trust on first visit.",
+      "A luxury home decor brand needed an online showroom that matched its premium physical pieces and simplified gift shopping.",
     solution:
-      "Crafted a focused D2C storefront highlighting product quality, customer reviews, process imagery, and direct Order Now flows.",
+      "Crafted a refined Shopify storefront with price-tiered gift sections, fresh drops, room-styling categories, and mobile-first search.",
     tools: ["Shopify", "Liquid", "Figma", "Meta Ads"],
     result:
-      "Stronger brand trust and a streamlined single-product conversion funnel.",
-    image: "/projects/pure-choice-foods.webp",
-    imageFit: "cover",
+      "Elevated brand presentation and faster gift discovery across mobile and desktop.",
+    image: "/projects/creo.png",
+    modalImage: "/projects/creo-full.webp",
+    imageFit: "contain",
+  },
+  {
+    id: "steadily",
+    title: "Steadily — Landlord Insurance",
+    category: "Web Apps",
+    categoryLabel: "InsurTech • Web Platform",
+    summary:
+      "Fast, quote-driven landlord insurance platform with instant property address lookup and coverage breakdowns.",
+    problem:
+      "Property owners wanted to get accurate landlord insurance quotes in minutes without confusing paperwork.",
+    solution:
+      "Built an editorial, trust-first web experience featuring instant address quote input, property type cards, and clear coverage guides.",
+    tools: ["Next.js", "React", "TypeScript", "Figma"],
+    result:
+      "Streamlined quote initiation and high-clarity presentation of complex insurance coverages.",
+    image: "/projects/steadily.png",
+    modalImage: "/projects/steadily-full.webp",
+    imageFit: "contain",
+  },
+  {
+    id: "keeps-wellbeing",
+    title: "KEEPS — Health & Personal Care",
+    category: "Shopify",
+    categoryLabel: "Wellness & Care • E-Commerce",
+    summary:
+      "Multi-category wellness, olive oil, skincare, and personal care storefront built for family shopping.",
+    problem:
+      "A wide wellness and household catalog needed clean category organization and bundle-discount visibility.",
+    solution:
+      "Designed a structured e-commerce store with category navigation, promotional banners, and fast add-to-cart flows.",
+    tools: ["Shopify", "Custom UI", "Figma"],
+    result:
+      "Simplified browsing across 10+ wellness and household product lines.",
+    image: "/projects/keeps.png",
+    modalImage: "/projects/keeps-full.webp",
+    imageFit: "contain",
+  },
+  {
+    id: "my-design-buddy",
+    title: "My Design Buddy — Design SaaS",
+    category: "Web Apps",
+    categoryLabel: "Subscription SaaS • Web App",
+    summary:
+      "Productized unlimited design subscription platform with transparent pricing, workflow steps, and FAQ.",
+    problem:
+      "Agencies and founders needed a clear, friction-free way to understand and subscribe to a monthly design service.",
+    solution:
+      "Built a playful yet structured SaaS landing experience with transparent pricing cards, work examples, and onboarding flow.",
+    tools: ["Next.js", "React", "Tailwind CSS", "Figma"],
+    result:
+      "Crystal-clear subscription positioning and streamlined onboarding.",
+    image: "/projects/my-design-buddy.png",
+    modalImage: "/projects/my-design-buddy-full.webp",
+    imageFit: "contain",
+  },
+  {
+    id: "popping-app",
+    title: "Popping — Social App Landing",
+    category: "Web Apps",
+    categoryLabel: "Mobile & Web App • Product Launch",
+    summary:
+      "Interactive social app launch site showcasing feed previews, mobile screens, and App Store / Play Store downloads.",
+    problem:
+      "A new social platform needed a punchy launch site explaining its value without algorithms or clutter.",
+    solution:
+      "Designed a clean, story-led product page with live post card previews, mobile carousel mockups, and store download CTAs.",
+    tools: ["React", "Next.js", "Tailwind CSS", "Figma"],
+    result:
+      "Clear product storytelling focused on driving app installs.",
+    image: "/projects/popping.png",
+    modalImage: "/projects/popping-app.webp",
+    imageFit: "contain",
   },
   {
     id: "black-buck-designs",
@@ -85,7 +142,76 @@ export const portfolioProjects: ProjectData[] = [
     result:
       "Clear service presentation and higher click-through on consultation CTAs.",
     image: "/projects/custom-web-pro.png",
+    modalImage: "/projects/custom-web-pro-full.webp",
     imageFit: "contain",
+  },
+  {
+    id: "jah-realtors",
+    title: "JAHRealtors — Dream Home Portal",
+    category: "Websites",
+    categoryLabel: "Real Estate • Property Portal",
+    summary:
+      "Full-featured real estate website with city exploration, featured property listings, and video walkthroughs.",
+    problem:
+      "Home buyers and sellers needed an intuitive portal to browse neighborhoods, compare listings, and contact agents directly.",
+    solution:
+      "Built a clean property search experience featuring Buy/Rent/Sell filters, city cards, latest listings, and video property showcases.",
+    tools: ["WordPress", "Custom UI", "Figma", "SEO"],
+    result:
+      "Higher buyer engagement with organized property discovery and direct agent inquiries.",
+    image: "/projects/jah-realtors.webp",
+    imageFit: "cover",
+  },
+  {
+    id: "medshop-pk",
+    title: "Medshop.pk — Medical Equipment",
+    category: "Shopify",
+    categoryLabel: "Healthcare • E-Commerce Store",
+    summary:
+      "Specialized medical equipment and stethoscope storefront for doctors and clinics across Pakistan.",
+    problem:
+      "Medical professionals needed a trustworthy online store to compare Littmann, MDF, and diagnostic instruments by model and finish.",
+    solution:
+      "Built a clean category-led e-commerce store with featured, best-selling, and on-sale tabs plus WhatsApp ordering.",
+    tools: ["Shopify", "WooCommerce", "WhatsApp API", "SEO"],
+    result:
+      "Fast product comparison and streamlined ordering for healthcare professionals.",
+    image: "/projects/medshop.webp",
+    imageFit: "cover",
+  },
+  {
+    id: "petro-flow-control",
+    title: "Petro Flow Control",
+    category: "Websites",
+    categoryLabel: "Industrial B2B • Corporate Website",
+    summary:
+      "Bilingual industrial supplier website for valves, pipes, and fittings based in Barcelona, Spain.",
+    problem:
+      "An international oil & gas supply partner needed a technical catalog and inquiry portal for global B2B buyers.",
+    solution:
+      "Built a structured industrial website showcasing Valves, Pipes, and Fittings categories, main catalog preview, and direct inquiry CTAs.",
+    tools: ["WordPress", "Custom UI", "Multilingual"],
+    result:
+      "Professional B2B catalog presence supporting international buyer inquiries.",
+    image: "/projects/petro-flow.webp",
+    imageFit: "cover",
+  },
+  {
+    id: "pure-choice-foods",
+    title: "Pure Choice Foods — Clarified Butter",
+    category: "Shopify",
+    categoryLabel: "Food & D2C • Shopify Store",
+    summary:
+      "Warm, story-driven Shopify storefront for artisan homemade clarified butter (ghee) with social proof and gallery.",
+    problem:
+      "An artisan food brand needed an online store that communicates purity, craftsmanship, and trust on first visit.",
+    solution:
+      "Crafted a focused D2C storefront highlighting product quality, customer reviews, process imagery, and direct Order Now flows.",
+    tools: ["Shopify", "Liquid", "Figma", "Meta Ads"],
+    result:
+      "Stronger brand trust and a streamlined single-product conversion funnel.",
+    image: "/projects/pure-choice-foods.webp",
+    imageFit: "cover",
   },
   {
     id: "supplement-store-pk",
@@ -119,23 +245,6 @@ export const portfolioProjects: ProjectData[] = [
     result:
       "Organized multi-brand browsing and improved promotional campaign landing flow.",
     image: "/projects/urban-sneakers.webp",
-    imageFit: "cover",
-  },
-  {
-    id: "popping-app",
-    title: "Popping — Social App Landing",
-    category: "Web Apps",
-    categoryLabel: "Mobile & Web App • Product Launch",
-    summary:
-      "Interactive social app launch site showcasing feed previews, mobile screens, and App Store / Play Store downloads.",
-    problem:
-      "A new social platform needed a punchy launch site explaining its value without algorithms or clutter.",
-    solution:
-      "Designed a clean, story-led product page with live post card previews, mobile carousel mockups, and store download CTAs.",
-    tools: ["React", "Next.js", "Tailwind CSS", "Figma"],
-    result:
-      "Clear product storytelling focused on driving app installs.",
-    image: "/projects/popping-app.webp",
     imageFit: "cover",
   },
   {
@@ -221,6 +330,23 @@ export const portfolioProjects: ProjectData[] = [
     result:
       "Stronger credibility with international textile and fashion buyers.",
     image: "/projects/one-window-textile.webp",
+    imageFit: "cover",
+  },
+  {
+    id: "fitness-b2b-copywriter",
+    title: "B2B Fitness Copywriting Studio",
+    category: "Websites",
+    categoryLabel: "Personal Brand • Conversion Site",
+    summary:
+      "Personality-driven conversion copywriting website for B2B health, wellness, and fitness brands.",
+    problem:
+      "A specialized B2B copywriter needed a bold personal brand site showcasing client wins, frameworks, and service tiers.",
+    solution:
+      "Built an engaging storytelling layout with service comparison cards, client testimonials, and email/call conversion funnels.",
+    tools: ["WordPress", "Custom UI", "Figma"],
+    result:
+      "Clearer niche positioning and higher inbound consultation bookings.",
+    image: "/projects/fitness-copywriter.webp",
     imageFit: "cover",
   },
   {
