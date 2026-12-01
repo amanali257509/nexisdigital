@@ -3,6 +3,9 @@ import dynamic from "next/dynamic";
 import HeroSection from "@/components/HeroSection";
 import TechMarquee from "@/components/TechMarquee";
 
+const StudioShowcaseSection = dynamic(
+  () => import("@/components/StudioShowcaseSection")
+);
 const ServicesSection = dynamic(() => import("@/components/ServicesSection"));
 const FeaturedWorkSection = dynamic(
   () => import("@/components/FeaturedWorkSection")
@@ -27,6 +30,7 @@ export default function HomePage() {
     <>
       <HeroSection />
       <TechMarquee />
+      <StudioShowcaseSection />
       <ServicesSection />
       <FeaturedWorkSection />
       <WhyNexisSection />
