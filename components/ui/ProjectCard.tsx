@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
@@ -13,8 +14,9 @@ export interface ProjectData {
   solution: string;
   tools: string[];
   result: string;
-  // PLACEHOLDER: Add real screenshot path later, e.g. "/projects/snug.jpg"
   image?: string;
+  modalImage?: string;
+  imageFit?: "cover" | "contain";
 }
 
 interface ProjectCardProps {
@@ -24,13 +26,15 @@ interface ProjectCardProps {
 }
 
 /**
- * Editorial project card with subtle browser-frame mockup, hover zoom, and "View Case Study" label.
+ * Editorial project card with real project screenshot, hover zoom, and "View Case Study" label.
  */
 export default function ProjectCard({
   project,
   onSelect,
   tall = false,
 }: ProjectCardProps) {
+  const isContain = project.imageFit === "contain";
+
   return (
     <motion.article
       layout
@@ -45,47 +49,44 @@ export default function ProjectCard({
           onSelect(project);
         }
       }}
-      className={`group flex flex-col overflow-hidden rounded-2xl border border-[#FFFFFF]/10 bg-[#0F1410]/80 transition-all duration-300 hover:border-[#C7A34D]/60 hover:shadow-[0_16px_42px_rgba(199,163,77,0.12)] ${
+      className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-[#FFFFFF]/10 bg-[#0F1410]/80 transition-all duration-300 hover:border-[#C7A34D]/60 hover:shadow-[0_16px_42px_rgba(199,163,77,0.12)] ${
         onSelect ? "cursor-pointer" : ""
       }`}
     >
-      {/* Visual Mockup Frame with Hover Zoom */}
+      {/* Visual Preview Frame with Hover Zoom */}
       <div
         className={`relative w-full overflow-hidden border-b border-[#FFFFFF]/10 bg-[#0F1410] ${
           tall ? "aspect-[16/11]" : "aspect-[16/10]"
         }`}
       >
-        <div className="flex h-full w-full items-center justify-center p-6 transition-transform duration-500 ease-out group-hover:scale-105">
-          {/* Minimal CSS Browser Frame Placeholder */}
-          <div className="flex h-full w-full flex-col overflow-hidden rounded-xl border border-[#C7A34D]/25 bg-gradient-to-br from-[#C7A34D]/15 via-[#0F1410] to-[#0F1410]">
-            <div className="flex items-center justify-between border-b border-[#FFFFFF]/10 px-3.5 py-2">
-              <div className="flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-[#C7A34D]/60" />
-                <span className="h-2 w-2 rounded-full bg-[#FFFFFF]/25" />
-                <span className="h-2 w-2 rounded-full bg-[#FFFFFF]/25" />
-              </div>
-              <span className="text-[10px] tracking-wider text-[#FFFFFF]/45 uppercase">
-                {project.category}
-              </span>
-            </div>
-
-            <div className="flex flex-1 flex-col justify-between p-4">
-              <div className="space-y-2">
-                <div className="h-2.5 w-20 rounded-full bg-[#C7A34D]/45" />
-                <div className="h-4 w-3/4 rounded bg-[#FFFFFF]/15" />
-                <div className="h-2.5 w-1/2 rounded bg-[#FFFFFF]/10" />
-              </div>
-              <div className="grid grid-cols-3 gap-2 pt-3">
-                <div className="h-10 rounded-lg border border-[#FFFFFF]/10 bg-[#FFFFFF]/5" />
-                <div className="h-10 rounded-lg border border-[#C7A34D]/20 bg-[#C7A34D]/10" />
-                <div className="h-10 rounded-lg border border-[#FFFFFF]/10 bg-[#FFFFFF]/5" />
-              </div>
-            </div>
+        {project.image ? (
+          <Image
+            src={project.image}
+            alt={`${project.title} preview`}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            className={`transition-transform duration-500 ease-out group-hover:scale-105 ${
+              isContain
+                ? "object-contain p-4"
+                : "object-cover object-top"
+            }`}
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center p-6">
+            <span className="text-xs tracking-wider text-[#FFFFFF]/40 uppercase">
+              {project.category}
+            </span>
           </div>
-        </div>
+        )}
+
+        {/* Subtle bottom gradient for badge readability */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0F1410]/85 to-transparent"
+        />
 
         {/* Hover View Case Study badge */}
-        <div className="absolute right-4 bottom-4 flex items-center gap-1.5 rounded-full border border-[#C7A34D]/40 bg-[#0F1410]/90 px-3.5 py-1.5 text-xs font-semibold text-[#C7A34D] opacity-90 backdrop-blur-sm transition-all duration-300 group-hover:bg-[#C7A34D] group-hover:text-[#0F1410] group-hover:opacity-100">
+        <div className="absolute right-4 bottom-4 flex items-center gap-1.5 rounded-full border border-[#C7A34D]/40 bg-[#0F1410]/90 px-3.5 py-1.5 text-xs font-semibold text-[#C7A34D] opacity-95 backdrop-blur-sm transition-all duration-300 group-hover:bg-[#C7A34D] group-hover:text-[#0F1410]">
           <span>View Case Study</span>
           <ArrowUpRight className="h-3.5 w-3.5" />
         </div>

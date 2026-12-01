@@ -17,7 +17,7 @@ export default function FeaturedWorkSection() {
         <Heading
           label="WORK"
           title="Selected projects."
-          description="// PLACEHOLDER: Recent websites and storefronts built for clarity, speed, and conversion."
+          description="Recent websites, Shopify stores, and web platforms built for clarity, speed, and conversion."
         />
         <Button href="/portfolio" variant="outline" size="sm" className="w-fit">
           View All Work

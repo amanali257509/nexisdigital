@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { X, ArrowRight } from "lucide-react";
 import Section from "@/components/ui/Section";
@@ -159,12 +160,18 @@ export default function PortfolioGrid() {
                 {selectedProject.title}
               </h2>
 
-              {/* Placeholder Screenshot Frame */}
-              <div className="mt-6 rounded-2xl border border-[#C7A34D]/25 bg-gradient-to-br from-[#C7A34D]/12 via-[#0F1410] to-[#0F1410] p-6">
-                <p className="text-center text-xs tracking-widest text-[#C7A34D] uppercase">
-                  Project Screenshot Placeholder
-                </p>
-              </div>
+              {/* Real Project Preview Frame */}
+              {(selectedProject.modalImage || selectedProject.image) && (
+                <div className="relative mt-6 max-h-[320px] w-full overflow-y-auto rounded-2xl border border-[#C7A34D]/25 bg-[#0F1410]">
+                  <Image
+                    src={selectedProject.modalImage || selectedProject.image!}
+                    alt={`${selectedProject.title} full preview`}
+                    width={1200}
+                    height={900}
+                    className="h-auto w-full object-contain"
+                  />
+                </div>
+              )}
 
               <div className="mt-6 space-y-5 text-sm sm:text-base">
                 <div>
