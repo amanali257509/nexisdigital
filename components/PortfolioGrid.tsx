@@ -160,15 +160,16 @@ export default function PortfolioGrid() {
                 {selectedProject.title}
               </h2>
 
-              {/* Real Project Preview Frame */}
+              {/* Real Project Preview Frame (native 1:1 resolution, no upscaling/pixelation) */}
               {(selectedProject.modalImage || selectedProject.image) && (
-                <div className="relative mt-6 max-h-[320px] w-full overflow-y-auto rounded-2xl border border-[#C7A34D]/25 bg-[#0F1410]">
+                <div className="relative mt-6 max-h-[380px] w-full overflow-y-auto rounded-2xl border border-[#C7A34D]/25 bg-[#0F1410] p-4">
                   <Image
                     src={selectedProject.modalImage || selectedProject.image!}
                     alt={`${selectedProject.title} full preview`}
                     width={1200}
                     height={900}
-                    className="h-auto w-full object-contain"
+                    unoptimized
+                    className="mx-auto h-auto w-auto max-w-full rounded-lg object-contain"
                   />
                 </div>
               )}

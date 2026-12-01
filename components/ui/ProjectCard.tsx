@@ -60,17 +60,27 @@ export default function ProjectCard({
         }`}
       >
         {project.image ? (
-          <Image
-            src={project.image}
-            alt={`${project.title} preview`}
-            fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            className={`transition-transform duration-500 ease-out group-hover:scale-105 ${
-              isContain
-                ? "object-contain p-4"
-                : "object-cover object-top"
-            }`}
-          />
+          isContain ? (
+            <div className="flex h-full w-full items-center justify-center p-4">
+              <Image
+                src={project.image}
+                alt={`${project.title} preview`}
+                width={382}
+                height={348}
+                unoptimized
+                className="h-auto max-h-full w-auto max-w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              />
+            </div>
+          ) : (
+            <Image
+              src={project.image}
+              alt={`${project.title} preview`}
+              fill
+              unoptimized
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            />
+          )
         ) : (
           <div className="flex h-full w-full items-center justify-center p-6">
             <span className="text-xs tracking-wider text-[#FFFFFF]/40 uppercase">
